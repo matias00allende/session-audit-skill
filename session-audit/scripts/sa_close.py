@@ -77,7 +77,8 @@ def construir_handoff(root, lg, sid, tr):
                 key=lambda kv: kv[1].get("last_ts", ""), reverse=True)[:25]  # solo archivos que siguen existiendo
     L += ["- %s (%s)" % (p, "/".join(e["ops"])) for p, e in fs] or ["- ninguno"]
     L += [""]
-    L += ["## Como verificar", "Re-ejecutar: `python -I ~/.claude/skills/session-audit/scripts/sa_verify.py --cwd \"%s\"`" % C.norm(root)]
+    L += ["## Como verificar", "Re-ejecutar: `python -I \"%s/sa_verify.py\" --cwd \"%s\"`" % (
+              C.norm(os.path.dirname(os.path.abspath(__file__))), C.norm(root))]
     L += ["- `%s`" % c for c in verif[:10]] + [""]
     sig = lg["meta"].get("siguiente_paso") or (
         "Resolver %s" % ", ".join(r["id"] for r in abiertos[:5]) if abiertos else "Sin pendientes: revisar bloqueos o cerrar")

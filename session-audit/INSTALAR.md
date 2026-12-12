@@ -1,5 +1,18 @@
 # Instalación de session-audit
 
+## Como plugin
+
+Desde una sesión de Claude Code:
+
+```
+/plugin marketplace add matias00allende/claude-code-skills-toolkit
+/plugin install session-audit@matias-allende
+```
+
+El plugin instala la skill (`/session-audit:session-audit`), el agente `session-audit:auditor-sesion` y registra el hook en `PreCompact`, `SessionStart` y `Stop` sin editar `settings.json`. El comando del hook llama a `python`, que debe estar en el `PATH`. No combinar con la instalación por copia: el hook correría dos veces.
+
+## Por copia
+
 La skill funciona sola con sus scripts. El hook y el agente son opcionales: agregan el control antes de compactar, el aviso al iniciar sesión, el control de cierre y el auditor independiente.
 
 ## 1. Skill (obligatorio)
@@ -30,7 +43,7 @@ Copiar `hooks/session_audit_hook.py` a `~/.claude/hooks/` y registrar los tres e
 }
 ```
 
-Si ya hay hooks registrados en esos eventos, agregar la entrada a la lista existente en vez de reemplazarla. El hook busca los scripts en `~/.claude/skills/session-audit/scripts`; ante un error propio sale con 0 y no bloquea.
+Si ya hay hooks registrados en esos eventos, agregar la entrada a la lista existente en vez de reemplazarla. El hook busca los scripts junto a su propia carpeta y, si no están, en `~/.claude/skills/session-audit/scripts`; ante un error propio sale con 0 y no bloquea.
 
 Con el hook activo, `/compact` manual sin una auditoría vigente se detiene y ofrece tres rutas: ejecutar `/session-audit` y luego `/compact`, escribir `/compact directo` para compactar sin auditar, o no hacer nada. La compactación automática nunca se bloquea. Detalle en `references/hooks.md`.
 

@@ -56,7 +56,16 @@ SEGURO /compact y /clear: SI | NO (motivo)
 
 ## Instalación
 
-Pasos completos en [`session-audit/INSTALAR.md`](session-audit/INSTALAR.md). En
+Como plugin de Claude Code, desde una sesión:
+
+```
+/plugin marketplace add matias00allende/claude-code-skills-toolkit
+/plugin install session-audit@matias-allende
+```
+
+El plugin instala la skill, el agente auditor y registra el hook.
+
+Por copia: pasos completos en [`session-audit/INSTALAR.md`](session-audit/INSTALAR.md). En
 resumen: copiar la carpeta `session-audit/` a `~/.claude/skills/` y, si se
 quiere el control antes de compactar, copiar el hook y registrarlo en
 `~/.claude/settings.json`.

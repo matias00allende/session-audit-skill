@@ -11,6 +11,8 @@ import tempfile
 SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = os.path.join(SK, "scripts")
 HOOK = os.path.join(os.path.expanduser("~"), ".claude", "hooks", "session_audit_hook.py")
+if not os.path.isfile(HOOK):  # sin copia registrada (plugin o clon): el hook de esta carpeta
+    HOOK = os.path.join(SK, "hooks", "session_audit_hook.py")
 sys.path.insert(0, S)
 import sa_common as C  # noqa: E402
 

@@ -1,0 +1,22 @@
+{
+  "name": "session-audit",
+  "description": "Cierre de sesión con auditoría basada en evidencia: reconstruye los requerimientos desde la transcripción, los verifica contra archivos y sistemas y dice si es seguro compactar. Incluye scripts, hook y agente auditor.",
+  "author": {
+    "name": "Matías Allende",
+    "url": "https://github.com/matias00allende"
+  },
+  "homepage": "https://github.com/matias00allende/session-audit-skill",
+  "repository": "https://github.com/matias00allende/session-audit-skill",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "auditoria",
+    "sesion",
+    "hooks",
+    "español"
+  ],
+  "skills": ".",
+  "agents": [
+    "./session-audit/agents/auditor-sesion.md"
+  ]
+}

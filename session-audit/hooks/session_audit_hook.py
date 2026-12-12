@@ -21,7 +21,10 @@ import re
 import sys
 import time
 
-SKILL = os.path.join(os.path.expanduser("~"), ".claude", "skills", "session-audit", "scripts")
+# Instalado como plugin, el hook corre desde la carpeta de la skill y usa los scripts vecinos.
+_JUNTO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
+SKILL = _JUNTO if os.path.isfile(os.path.join(_JUNTO, "sa_common.py")) else os.path.join(
+    os.path.expanduser("~"), ".claude", "skills", "session-audit", "scripts")
 sys.path.insert(0, SKILL)
 
 DIRECTO_RE = re.compile(r"(?i)\bdirecto\b")
